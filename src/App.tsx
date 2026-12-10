@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Bar } from 'recharts';
-import { Activity, AlertCircle, BarChart2, Cpu, Database, Settings, Users, Filter, RefreshCw, Play, Pause, RotateCcw, Gauge, Waves, Zap, Thermometer } from 'lucide-react';
+import { Activity, AlertCircle, Settings, Filter, RefreshCw, Play, Pause, RotateCcw, Gauge, Waves, Zap, Thermometer } from 'lucide-react';
 import { v4 as uuidv4 } from 'uuid';
 
 interface SimulationParams {
@@ -47,7 +47,7 @@ function App() {
     opticalPower: 65,         // Optical system efficiency
   });
 
-  const generateMetrics = useCallback((prevMetrics: MetricData[] = [], params: SimulationParams): MetricData => {
+  const generateMetrics = useCallback((params: SimulationParams): MetricData => {
     const time = new Date().toLocaleTimeString();
 
     // Realistic interdependencies and calculations
@@ -133,7 +133,7 @@ function App() {
     if (isSimulating) {
       interval = setInterval(() => {
         setPerformanceData(prev => {
-          const newMetric = generateMetrics(prev, params);
+          const newMetric = generateMetrics(params);
           return [...prev.slice(-20), newMetric];
         });
       }, simulationSpeed);
